@@ -1,0 +1,6 @@
+examPart,totalReports,omissionCount,omissionRate
+胸部CT,10,13,100.00%
+腹部B超,10,4,20.00%
+头颅MRI,10,13,100.00%
+颈椎X光,10,4,20.00%
+腰椎X光,10,5,30.00%

@@ -1,0 +1,379 @@
+{
+  "totalReports": 50,
+  "omissions": [
+    {
+      "reportId": "RPT2024001",
+      "examPart": "胸部CT",
+      "missingKeyword": "胸腔",
+      "context": "双肺野清晰",
+      "patientId": "PT10186",
+      "reportDate": "2024-03-04"
+    },
+    {
+      "reportId": "RPT2024001",
+      "examPart": "胸部CT",
+      "missingKeyword": "肺叶纹理",
+      "context": "双肺野清晰",
+      "patientId": "PT10186",
+      "reportDate": "2024-03-04"
+    },
+    {
+      "reportId": "RPT2024001",
+      "examPart": "胸部CT",
+      "missingKeyword": "密度",
+      "context": "双肺野清晰",
+      "patientId": "PT10186",
+      "reportDate": "2024-03-04"
+    },
+    {
+      "reportId": "RPT2024003",
+      "examPart": "头颅MRI",
+      "missingKeyword": "中线结构",
+      "context": "脑实质信号正常，脑室系统形态正常",
+      "patientId": "PT13024",
+      "reportDate": "2024-02-01"
+    },
+    {
+      "reportId": "RPT2024003",
+      "examPart": "头颅MRI",
+      "missingKeyword": "弥散受限",
+      "context": "脑实质信号正常，脑室系统形态正常",
+      "patientId": "PT13024",
+      "reportDate": "2024-02-01"
+    },
+    {
+      "reportId": "RPT2024006",
+      "examPart": "胸部CT",
+      "missingKeyword": "密度",
+      "context": "双肺野纹理清晰，双肺门结构正常",
+      "patientId": "PT11008",
+      "reportDate": "2024-11-03"
+    },
+    {
+      "reportId": "RPT2024008",
+      "examPart": "头颅MRI",
+      "missingKeyword": "弥散受限",
+      "context": "脑实质内未见明显异常信号影",
+      "patientId": "PT11435",
+      "reportDate": "2024-10-05"
+    },
+    {
+      "reportId": "RPT2024011",
+      "examPart": "胸部CT",
+      "missingKeyword": "结构",
+      "context": "双肺野透亮度正常，肺叶纹理增粗，双肺门影增大",
+      "patientId": "PT11529",
+      "reportDate": "2024-03-13"
+    },
+    {
+      "reportId": "RPT2024013",
+      "examPart": "头颅MRI",
+      "missingKeyword": "弥散受限",
+      "context": "脑实质内未见明显异常信号影",
+      "patientId": "PT14787",
+      "reportDate": "2024-09-27"
+    },
+    {
+      "reportId": "RPT2024014",
+      "examPart": "颈椎X光",
+      "missingKeyword": "生理曲度",
+      "context": "颈椎椎体形态正常，椎间隙变窄",
+      "patientId": "PT11760",
+      "reportDate": "2024-06-21"
+    },
+    {
+      "reportId": "RPT2024014",
+      "examPart": "颈椎X光",
+      "missingKeyword": "骨质增生",
+      "context": "颈椎椎体形态正常，椎间隙变窄",
+      "patientId": "PT11760",
+      "reportDate": "2024-06-21"
+    },
+    {
+      "reportId": "RPT2024015",
+      "examPart": "腰椎X光",
+      "missingKeyword": "生理曲度",
+      "context": "腰椎椎体形态正常，椎间隙变窄",
+      "patientId": "PT13814",
+      "reportDate": "2024-04-08"
+    },
+    {
+      "reportId": "RPT2024015",
+      "examPart": "腰椎X光",
+      "missingKeyword": "骨质增生",
+      "context": "腰椎椎体形态正常，椎间隙变窄",
+      "patientId": "PT13814",
+      "reportDate": "2024-04-08"
+    },
+    {
+      "reportId": "RPT2024016",
+      "examPart": "胸部CT",
+      "missingKeyword": "密度",
+      "context": "双肺野纹理清晰，双肺门结构正常",
+      "patientId": "PT12858",
+      "reportDate": "2024-11-16"
+    },
+    {
+      "reportId": "RPT2024017",
+      "examPart": "腹部B超",
+      "missingKeyword": "肾脏",
+      "context": "肝脏大小正常",
+      "patientId": "PT13537",
+      "reportDate": "2024-08-16"
+    },
+    {
+      "reportId": "RPT2024017",
+      "examPart": "腹部B超",
+      "missingKeyword": "实质回声",
+      "context": "肝脏大小正常",
+      "patientId": "PT13537",
+      "reportDate": "2024-08-16"
+    },
+    {
+      "reportId": "RPT2024018",
+      "examPart": "头颅MRI",
+      "missingKeyword": "中线结构",
+      "context": "脑实质信号正常，脑室系统形态正常",
+      "patientId": "PT12203",
+      "reportDate": "2024-08-03"
+    },
+    {
+      "reportId": "RPT2024018",
+      "examPart": "头颅MRI",
+      "missingKeyword": "弥散受限",
+      "context": "脑实质信号正常，脑室系统形态正常",
+      "patientId": "PT12203",
+      "reportDate": "2024-08-03"
+    },
+    {
+      "reportId": "RPT2024019",
+      "examPart": "颈椎X光",
+      "missingKeyword": "生理曲度",
+      "context": "颈椎椎体形态正常，椎间隙变窄",
+      "patientId": "PT10223",
+      "reportDate": "2024-04-06"
+    },
+    {
+      "reportId": "RPT2024019",
+      "examPart": "颈椎X光",
+      "missingKeyword": "骨质增生",
+      "context": "颈椎椎体形态正常，椎间隙变窄",
+      "patientId": "PT10223",
+      "reportDate": "2024-04-06"
+    },
+    {
+      "reportId": "RPT2024020",
+      "examPart": "腰椎X光",
+      "missingKeyword": "生理曲度",
+      "context": "腰椎椎体形态正常，椎间隙变窄",
+      "patientId": "PT10002",
+      "reportDate": "2024-07-23"
+    },
+    {
+      "reportId": "RPT2024020",
+      "examPart": "腰椎X光",
+      "missingKeyword": "骨质增生",
+      "context": "腰椎椎体形态正常，椎间隙变窄",
+      "patientId": "PT10002",
+      "reportDate": "2024-07-23"
+    },
+    {
+      "reportId": "RPT2024021",
+      "examPart": "胸部CT",
+      "missingKeyword": "密度",
+      "context": "双肺野纹理清晰，双肺门结构正常",
+      "patientId": "PT12471",
+      "reportDate": "2024-09-15"
+    },
+    {
+      "reportId": "RPT2024023",
+      "examPart": "头颅MRI",
+      "missingKeyword": "中线结构",
+      "context": "脑实质信号正常，脑室系统形态正常",
+      "patientId": "PT11854",
+      "reportDate": "2024-10-04"
+    },
+    {
+      "reportId": "RPT2024023",
+      "examPart": "头颅MRI",
+      "missingKeyword": "弥散受限",
+      "context": "脑实质信号正常，脑室系统形态正常",
+      "patientId": "PT11854",
+      "reportDate": "2024-10-04"
+    },
+    {
+      "reportId": "RPT2024026",
+      "examPart": "胸部CT",
+      "missingKeyword": "结构",
+      "context": "双肺野透亮度正常，肺叶纹理增粗，双肺门影增大",
+      "patientId": "PT14492",
+      "reportDate": "2024-11-24"
+    },
+    {
+      "reportId": "RPT2024028",
+      "examPart": "头颅MRI",
+      "missingKeyword": "弥散受限",
+      "context": "双侧基底节区可见点状长T1长T2信号，边界模糊",
+      "patientId": "PT10459",
+      "reportDate": "2024-02-22"
+    },
+    {
+      "reportId": "RPT2024031",
+      "examPart": "胸部CT",
+      "missingKeyword": "结构",
+      "context": "双肺野透亮度正常，肺叶纹理增粗，双肺门影增大",
+      "patientId": "PT11317",
+      "reportDate": "2024-09-17"
+    },
+    {
+      "reportId": "RPT2024033",
+      "examPart": "头颅MRI",
+      "missingKeyword": "弥散受限",
+      "context": "脑实质内未见明显异常信号影",
+      "patientId": "PT11824",
+      "reportDate": "2024-02-23"
+    },
+    {
+      "reportId": "RPT2024035",
+      "examPart": "腰椎X光",
+      "missingKeyword": "生理曲度",
+      "context": "腰椎椎体边缘可见唇样骨质增生",
+      "patientId": "PT10120",
+      "reportDate": "2024-08-09"
+    },
+    {
+      "reportId": "RPT2024036",
+      "examPart": "胸部CT",
+      "missingKeyword": "密度",
+      "context": "双肺野纹理清晰，双肺门结构正常",
+      "patientId": "PT10706",
+      "reportDate": "2024-09-15"
+    },
+    {
+      "reportId": "RPT2024038",
+      "examPart": "头颅MRI",
+      "missingKeyword": "弥散受限",
+      "context": "脑实质内未见明显异常信号影",
+      "patientId": "PT13081",
+      "reportDate": "2024-05-18"
+    },
+    {
+      "reportId": "RPT2024041",
+      "examPart": "胸部CT",
+      "missingKeyword": "胸腔",
+      "context": "双肺野纹理清晰，双肺门结构正常",
+      "patientId": "PT11618",
+      "reportDate": "2024-01-25"
+    },
+    {
+      "reportId": "RPT2024041",
+      "examPart": "胸部CT",
+      "missingKeyword": "密度",
+      "context": "双肺野纹理清晰，双肺门结构正常",
+      "patientId": "PT11618",
+      "reportDate": "2024-01-25"
+    },
+    {
+      "reportId": "RPT2024043",
+      "examPart": "头颅MRI",
+      "missingKeyword": "弥散受限",
+      "context": "脑实质内未见明显异常信号影",
+      "patientId": "PT14257",
+      "reportDate": "2024-10-22"
+    },
+    {
+      "reportId": "RPT2024046",
+      "examPart": "胸部CT",
+      "missingKeyword": "结构",
+      "context": "双肺野透亮度正常，肺叶纹理增粗，双肺门影增大",
+      "patientId": "PT10065",
+      "reportDate": "2024-01-26"
+    },
+    {
+      "reportId": "RPT2024047",
+      "examPart": "腹部B超",
+      "missingKeyword": "肾脏",
+      "context": "肝脏大小正常",
+      "patientId": "PT11318",
+      "reportDate": "2024-04-15"
+    },
+    {
+      "reportId": "RPT2024047",
+      "examPart": "腹部B超",
+      "missingKeyword": "实质回声",
+      "context": "肝脏大小正常",
+      "patientId": "PT11318",
+      "reportDate": "2024-04-15"
+    },
+    {
+      "reportId": "RPT2024048",
+      "examPart": "头颅MRI",
+      "missingKeyword": "弥散受限",
+      "context": "脑实质内未见明显异常信号影",
+      "patientId": "PT12350",
+      "reportDate": "2024-09-22"
+    }
+  ],
+  "omissionRate": 78,
+  "byExamPart": [
+    {
+      "examPart": "胸部CT",
+      "totalReports": 10,
+      "omissionCount": 13,
+      "reportsWithOmissions": 10,
+      "omissionRate": 100,
+      "keywordFrequency": {
+        "胸腔": 2,
+        "肺叶纹理": 1,
+        "密度": 6,
+        "结构": 4
+      }
+    },
+    {
+      "examPart": "腹部B超",
+      "totalReports": 10,
+      "omissionCount": 4,
+      "reportsWithOmissions": 2,
+      "omissionRate": 20,
+      "keywordFrequency": {
+        "肾脏": 2,
+        "实质回声": 2
+      }
+    },
+    {
+      "examPart": "头颅MRI",
+      "totalReports": 10,
+      "omissionCount": 13,
+      "reportsWithOmissions": 10,
+      "omissionRate": 100,
+      "keywordFrequency": {
+        "中线结构": 3,
+        "弥散受限": 10
+      }
+    },
+    {
+      "examPart": "颈椎X光",
+      "totalReports": 10,
+      "omissionCount": 4,
+      "reportsWithOmissions": 2,
+      "omissionRate": 20,
+      "keywordFrequency": {
+        "生理曲度": 2,
+        "骨质增生": 2
+      }
+    },
+    {
+      "examPart": "腰椎X光",
+      "totalReports": 10,
+      "omissionCount": 5,
+      "reportsWithOmissions": 3,
+      "omissionRate": 30,
+      "keywordFrequency": {
+        "生理曲度": 3,
+        "骨质增生": 2
+      }
+    }
+  ],
+  "detectionTimeMs": 3,
+  "detectedAt": "2026-04-18T19:59:28.700Z"
+}

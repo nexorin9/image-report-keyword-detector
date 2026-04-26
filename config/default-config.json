@@ -1,0 +1,47 @@
+{
+  "rulesFile": "./rules/default-rules.json",
+  "outputDir": "./output",
+  "format": "both",
+  "lang": "zh-CN",
+  "verbose": false,
+  "batchSize": 1000,
+  "since": null,
+  "examParts": [
+    {
+      "name": "胸部CT",
+      "enabled": true
+    },
+    {
+      "name": "腹部B超",
+      "enabled": true
+    },
+    {
+      "name": "头颅MRI",
+      "enabled": true
+    },
+    {
+      "name": "颈椎X光",
+      "enabled": true
+    },
+    {
+      "name": "腰椎X光",
+      "enabled": true
+    }
+  ],
+  "detection": {
+    "caseSensitive": false,
+    "fuzzyMatch": true,
+    "minKeywordLength": 2
+  },
+  "output": {
+    "html": {
+      "theme": "light",
+      "includeCharts": true,
+      "includeDetailTable": true
+    },
+    "csv": {
+      "encoding": "utf-8",
+      "includeHeader": true
+    }
+  }
+}

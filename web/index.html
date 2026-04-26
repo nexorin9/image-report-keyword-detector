@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>影像报告关键描述遗漏检测 - 上传</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      padding: 48px;
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      color: #2c3e50;
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .header p {
+      color: #7f8c8d;
+      font-size: 14px;
+    }
+
+    .upload-area {
+      border: 3px dashed #ddd;
+      border-radius: 12px;
+      padding: 48px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: #f8f9fa;
+    }
+
+    .upload-area:hover,
+    .upload-area.dragover {
+      border-color: #667eea;
+      background: #f0f3ff;
+    }
+
+    .upload-area .icon {
+      font-size: 64px;
+      margin-bottom: 16px;
+    }
+
+    .upload-area h3 {
+      color: #2c3e50;
+      margin-bottom: 8px;
+    }
+
+    .upload-area p {
+      color: #7f8c8d;
+      font-size: 14px;
+    }
+
+    .upload-area .formats {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #95a5a6;
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    .file-info {
+      margin-top: 20px;
+      padding: 16px;
+      background: #f0f3ff;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .file-info.show {
+      display: block;
+    }
+
+    .file-info .file-name {
+      font-weight: 600;
+      color: #2c3e50;
+      word-break: break-all;
+    }
+
+    .file-info .file-size {
+      color: #7f8c8d;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .file-info .remove-btn {
+      margin-top: 12px;
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .file-info .remove-btn:hover {
+      background: #c0392b;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 24px;
+      padding: 16px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.3s;
+      display: none;
+    }
+
+    .submit-btn.show {
+      display: block;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.9;
+    }
+
+    .submit-btn:disabled {
+      background: #bdc3c7;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .error {
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: #fee;
+      border: 1px solid #fcc;
+      border-radius: 8px;
+      color: #c0392b;
+      font-size: 14px;
+      display: none;
+    }
+
+    .error.show {
+      display: block;
+    }
+
+    .rules-info {
+      margin-top: 32px;
+      padding: 16px;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+
+    .rules-info h4 {
+      color: #2c3e50;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .rules-info ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .rules-info li {
+      color: #7f8c8d;
+      font-size: 13px;
+      padding: 4px 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .rules-info li::before {
+      content: '✓';
+      color: #27ae60;
+      margin-right: 8px;
+    }
+
+    .footer {
+      margin-top: 32px;
+      text-align: center;
+      color: #95a5a6;
+      font-size: 12px;
+    }
+
+    .footer a {
+      color: #667eea;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📋 影像报告关键描述遗漏检测</h1>
+      <p>上传影像报告文件，自动检测关键描述词遗漏情况</p>
+    </div>
+
+    <div class="upload-area" id="uploadArea">
+      <div class="icon">📁</div>
+      <h3>点击或拖拽文件到此处上传</h3>
+      <p>或者选择文件</p>
+      <div class="formats">支持格式：CSV、JSON、Excel（.xlsx/.xls）</div>
+    </div>
+
+    <input type="file" id="fileInput" accept=".csv,.json,.xlsx,.xls">
+
+    <div class="file-info" id="fileInfo">
+      <div class="file-name" id="fileName"></div>
+      <div class="file-size" id="fileSize"></div>
+      <button class="remove-btn" id="removeBtn">移除文件</button>
+    </div>
+
+    <div class="error" id="error"></div>
+
+    <button class="submit-btn" id="submitBtn">
+      开始检测
+    </button>
+
+    <div class="rules-info">
+      <h4>支持的检查部位规则：</h4>
+      <ul id="rulesList">
+        <li>加载中...</li>
+      </ul>
+    </div>
+
+    <div class="footer">
+      <a href="/api/health" target="_blank">API 健康检查</a> |
+      基于 Node.js + TypeScript 构建
+    </div>
+  </div>
+
+  <script>
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('fileInput');
+    const fileInfo = document.getElementById('fileInfo');
+    const fileName = document.getElementById('fileName');
+    const fileSize = document.getElementById('fileSize');
+    const removeBtn = document.getElementById('removeBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const errorDiv = document.getElementById('error');
+    const rulesList = document.getElementById('rulesList');
+
+    let selectedFile = null;
+
+    // 加载可用规则列表
+    async function loadRules() {
+      try {
+        const response = await fetch('/api/rules');
+        const data = await response.json();
+        if (data.success && data.rules) {
+          rulesList.innerHTML = data.rules.map(rule =>
+            `<li>${rule.examPart}（${rule.requiredKeywordsCount} 个必检关键词）</li>`
+          ).join('');
+        }
+      } catch (e) {
+        rulesList.innerHTML = '<li>无法加载规则列表</li>';
+      }
+    }
+
+    loadRules();
+
+    // 点击上传区域
+    uploadArea.addEventListener('click', () => fileInput.click());
+
+    // 拖拽事件
+    uploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadArea.classList.add('dragover');
+    });
+
+    uploadArea.addEventListener('dragleave', () => {
+      uploadArea.classList.remove('dragover');
+    });
+
+    uploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadArea.classList.remove('dragover');
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        handleFile(files[0]);
+      }
+    });
+
+    // 文件选择
+    fileInput.addEventListener('change', (e) => {
+      const files = e.target.files;
+      if (files.length > 0) {
+        handleFile(files[0]);
+      }
+    });
+
+    // 处理文件
+    function handleFile(file) {
+      const ext = file.name.split('.').pop().toLowerCase();
+      const validExts = ['csv', 'json', 'xlsx', 'xls'];
+
+      if (!validExts.includes(ext)) {
+        showError('不支持的文件格式，请上传 CSV、JSON 或 Excel 文件');
+        return;
+      }
+
+      if (file.size > 50 * 1024 * 1024) {
+        showError('文件大小超过 50MB 限制');
+        return;
+      }
+
+      selectedFile = file;
+      fileName.textContent = file.name;
+      fileSize.textContent = formatFileSize(file.size);
+      fileInfo.classList.add('show');
+      submitBtn.classList.add('show');
+      hideError();
+    }
+
+    // 格式化文件大小
+    function formatFileSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+
+    // 移除文件
+    removeBtn.addEventListener('click', () => {
+      selectedFile = null;
+      fileInput.value = '';
+      fileInfo.classList.remove('show');
+      submitBtn.classList.remove('show');
+    });
+
+    // 显示错误
+    function showError(msg) {
+      errorDiv.textContent = msg;
+      errorDiv.classList.add('show');
+    }
+
+    // 隐藏错误
+    function hideError() {
+      errorDiv.classList.remove('show');
+    }
+
+    // 提交检测
+    submitBtn.addEventListener('click', async () => {
+      if (!selectedFile) return;
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner"></span>检测中...';
+
+      const formData = new FormData();
+      formData.append('file', selectedFile);
+
+      try {
+        const response = await fetch('/api/detect', {
+          method: 'POST',
+          body: formData
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          // 将结果存储在 sessionStorage 中，跳转到结果页面
+          sessionStorage.setItem('detectionResult', JSON.stringify(data));
+          window.location.href = 'result.html';
+        } else {
+          showError(data.message || '检测失败，请重试');
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '开始检测';
+        }
+      } catch (e) {
+        showError('网络错误，请检查服务器是否运行');
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '开始检测';
+      }
+    });
+  </script>
+</body>
+</html>

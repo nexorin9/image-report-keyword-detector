@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>检测结果 - 影像报告关键描述遗漏检测</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #f5f7fa;
+      color: #2c3e50;
+      line-height: 1.6;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 32px 24px;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .header .subtitle {
+      opacity: 0.9;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #667eea;
+      text-decoration: none;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .summary-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .summary-card .label {
+      font-size: 13px;
+      color: #7f8c8d;
+      margin-bottom: 8px;
+    }
+
+    .summary-card .value {
+      font-size: 32px;
+      font-weight: 700;
+    }
+
+    .summary-card .value.primary { color: #2c3e50; }
+    .summary-card .value.danger { color: #e74c3c; }
+    .summary-card .value.warning { color: #f39c12; }
+    .summary-card .value.success { color: #27ae60; }
+
+    .summary-card .unit {
+      font-size: 14px;
+      font-weight: 400;
+      color: #7f8c8d;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chart-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .chart-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #2c3e50;
+    }
+
+    .chart-container {
+      height: 280px;
+    }
+
+    .detail-section {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      margin-bottom: 24px;
+    }
+
+    .detail-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #2c3e50;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background: #f8f9fa;
+      font-weight: 600;
+      color: #2c3e50;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    th:hover {
+      background: #f0f3ff;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .badge-danger {
+      background: #fee;
+      color: #e74c3c;
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #eee;
+    }
+
+    .pagination-info {
+      color: #7f8c8d;
+      font-size: 14px;
+    }
+
+    .pagination-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .pagination-btn {
+      padding: 8px 16px;
+      background: #f0f3ff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #2c3e50;
+    }
+
+    .pagination-btn:hover:not(:disabled) {
+      background: #e0e5ff;
+    }
+
+    .pagination-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px;
+      color: #7f8c8d;
+    }
+
+    .empty-state .icon {
+      font-size: 64px;
+      margin-bottom: 16px;
+    }
+
+    .no-data {
+      text-align: center;
+      padding: 48px;
+    }
+
+    .no-data h2 {
+      margin-bottom: 16px;
+      color: #2c3e50;
+    }
+
+    .no-data p {
+      color: #7f8c8d;
+      margin-bottom: 24px;
+    }
+
+    .no-data .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 24px;
+      color: #95a5a6;
+      font-size: 12px;
+    }
+
+    @media print {
+      .header {
+        background: white;
+        color: #2c3e50;
+      }
+
+      .back-link, .pagination-buttons {
+        display: none;
+      }
+
+      .chart-card, .detail-section {
+        box-shadow: none;
+        border: 1px solid #ddd;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>📋 影像报告关键描述遗漏检测结果</h1>
+    <div class="subtitle" id="detectionTime">检测时间：-</div>
+  </div>
+
+  <div class="container" id="mainContent" style="display: none;">
+    <a href="index.html" class="back-link">← 重新上传</a>
+
+    <div class="summary-cards" id="summaryCards"></div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-title">总体缺失率分布</div>
+        <div class="chart-container" id="omissionRateChart"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">各检查部位缺失率对比</div>
+        <div class="chart-container" id="byExamPartChart"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">高频缺失关键词 TOP 10</div>
+        <div class="chart-container" id="topKeywordsChart"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">各部位报告数量分布</div>
+        <div class="chart-container" id="examPartCountChart"></div>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-title" id="detailTitle">可疑报告明细</div>
+      <div id="detailContent"></div>
+    </div>
+
+    <div class="footer">
+      影像报告关键描述遗漏检测系统 | Image Report Keyword Detector
+    </div>
+  </div>
+
+  <div class="container" id="noData">
+    <div class="no-data">
+      <h2>没有检测结果</h2>
+      <p>请先上传影像报告文件进行检测</p>
+      <a href="index.html" class="btn">去上传</a>
+    </div>
+  </div>
+
+  <script>
+    // 获取存储的检测结果
+    const resultData = sessionStorage.getItem('detectionResult');
+
+    if (!resultData) {
+      document.getElementById('mainContent').style.display = 'none';
+      document.getElementById('noData').style.display = 'block';
+    } else {
+      const data = JSON.parse(resultData);
+      const result = data.result;
+      const omissions = data.omissions || [];
+      const summary = data.summary;
+
+      document.getElementById('mainContent').style.display = 'block';
+      document.getElementById('noData').style.display = 'none';
+
+      // 更新检测时间
+      const detectedAt = result.detectedAt ? new Date(result.detectedAt).toLocaleString('zh-CN') : '-';
+      document.getElementById('detectionTime').textContent = `检测时间：${detectedAt}`;
+
+      // 渲染摘要卡片
+      const completeReports = summary.totalReports - summary.reportsWithOmissions;
+      const omissionRate = parseFloat(result.omissionRate) * 100;
+
+      let rateClass = 'success';
+      if (omissionRate >= 20) rateClass = 'danger';
+      else if (omissionRate >= 10) rateClass = 'warning';
+
+      document.getElementById('summaryCards').innerHTML = `
+        <div class="summary-card">
+          <div class="label">总报告数</div>
+          <div class="value primary">${result.totalReports}<span class="unit"> 份</span></div>
+        </div>
+        <div class="summary-card">
+          <div class="label">缺失报告数</div>
+          <div class="value danger">${summary.reportsWithOmissions}<span class="unit"> 份</span></div>
+        </div>
+        <div class="summary-card">
+          <div class="label">总体缺失率</div>
+          <div class="value ${rateClass}">${omissionRate.toFixed(1)}<span class="unit">%</span></div>
+        </div>
+        <div class="summary-card">
+          <div class="label">缺失记录数</div>
+          <div class="value danger">${result.omissionCount}<span class="unit"> 条</span></div>
+        </div>
+        <div class="summary-card">
+          <div class="label">覆盖检查部位</div>
+          <div class="value primary">${result.byExamPart.length}<span class="unit"> 个</span></div>
+        </div>
+        <div class="summary-card">
+          <div class="label">检测耗时</div>
+          <div class="value primary">${result.detectionTimeMs ? (result.detectionTimeMs / 1000).toFixed(2) : '-'}s<span class="unit"></span></div>
+        </div>
+      `;
+
+      // 渲染图表
+      renderOmissionRateChart(completeReports, summary.reportsWithOmissions);
+      renderByExamPartChart(result.byExamPart);
+      renderTopKeywordsChart(omissions);
+      renderExamPartCountChart(result.byExamPart);
+
+      // 渲染明细表
+      renderDetailTable(omissions);
+
+      // 窗口调整时重新渲染图表
+      window.addEventListener('resize', function() {
+        echarts.getInstanceByDom(document.getElementById('omissionRateChart'))?.resize();
+        echarts.getInstanceByDom(document.getElementById('byExamPartChart'))?.resize();
+        echarts.getInstanceByDom(document.getElementById('topKeywordsChart'))?.resize();
+        echarts.getInstanceByDom(document.getElementById('examPartCountChart'))?.resize();
+      });
+    }
+
+    function renderOmissionRateChart(completeCount, omissionCount) {
+      const chart = echarts.init(document.getElementById('omissionRateChart'));
+      chart.setOption({
+        tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+        legend: { bottom: 10, left: 'center' },
+        series: [{
+          type: 'pie',
+          radius: ['40%', '70%'],
+          avoidLabelOverlap: false,
+          itemStyle: { borderRadius: 8, borderColor: '#fff', borderWidth: 2 },
+          label: { show: true, formatter: '{b}\n{c}份' },
+          data: [
+            { value: completeCount, name: '完整报告', itemStyle: { color: '#27ae60' } },
+            { value: omissionCount, name: '缺失报告', itemStyle: { color: '#e74c3c' } }
+          ]
+        }]
+      });
+    }
+
+    function renderByExamPartChart(byExamPart) {
+      const sorted = [...byExamPart].sort((a, b) => b.omissionRate - a.omissionRate);
+      const chart = echarts.init(document.getElementById('byExamPartChart'));
+      chart.setOption({
+        tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: function(params) {
+          return params[0].name + '<br/>缺失率: ' + params[0].value + '%';
+        }},
+        grid: { left: '3%', right: '10%', bottom: '3%', top: '3%', containLabel: true },
+        xAxis: { type: 'value', max: 100, axisLabel: { formatter: '{value}%' } },
+        yAxis: { type: 'category', data: sorted.map(ep => ep.examPart), axisLabel: { fontSize: 12 } },
+        series: [{
+          type: 'bar', width: '60%',
+          data: sorted.map(ep => ({
+            value: ep.omissionRate,
+            itemStyle: {
+              color: ep.omissionRate >= 20 ? '#e74c3c' : ep.omissionRate >= 10 ? '#f39c12' : '#27ae60'
+            }
+          })),
+          label: { show: true, position: 'right', formatter: '{c}%' }
+        }]
+      });
+    }
+
+    function renderTopKeywordsChart(omissions) {
+      const keywordCount = {};
+      omissions.forEach(o => {
+        keywordCount[o.missingKeyword] = (keywordCount[o.missingKeyword] || 0) + 1;
+      });
+
+      const topKeywords = Object.entries(keywordCount)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 10);
+
+      const chart = echarts.init(document.getElementById('topKeywordsChart'));
+      chart.setOption({
+        tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: function(params) {
+          return params[0].name + '<br/>频次: ' + params[0].value + ' 次';
+        }},
+        grid: { left: '3%', right: '10%', bottom: '3%', top: '3%', containLabel: true },
+        xAxis: { type: 'value' },
+        yAxis: { type: 'category', data: topKeywords.map(([kw]) => kw), axisLabel: { fontSize: 12 } },
+        series: [{
+          type: 'bar', width: '50%',
+          data: topKeywords.map(([, count]) => count),
+          itemStyle: {
+            color: { type: 'linear', x: 0, y: 0, x2: 1, y2: 0, colorStops: [
+              { offset: 0, color: '#667eea' },
+              { offset: 1, color: '#764ba2' }
+            ]}
+          },
+          label: { show: true, position: 'right' }
+        }]
+      });
+    }
+
+    function renderExamPartCountChart(byExamPart) {
+      const colors = {
+        '胸部CT': '#667eea', '腹部B超': '#27ae60', '头颅MRI': '#e74c3c',
+        '颈椎X光': '#f39c12', '腰椎X光': '#3498db'
+      };
+
+      const chart = echarts.init(document.getElementById('examPartCountChart'));
+      chart.setOption({
+        tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+        legend: { bottom: 10, left: 'center' },
+        series: [{
+          type: 'pie', radius: ['40%', '70%'],
+          avoidLabelOverlap: false,
+          itemStyle: { borderRadius: 8, borderColor: '#fff', borderWidth: 2 },
+          label: { show: true, formatter: '{b}\n{c}份' },
+          data: byExamPart.map(ep => ({
+            value: ep.totalReports, name: ep.examPart,
+            itemStyle: { color: colors[ep.examPart] || '#95a5a6' }
+          }))
+        }]
+      });
+    }
+
+    function renderDetailTable(omissions) {
+      if (omissions.length === 0) {
+        document.getElementById('detailTitle').textContent = '可疑报告明细（0 条记录）';
+        document.getElementById('detailContent').innerHTML = '<div class="empty-state"><div class="icon">🎉</div><div>未检测到缺失描述词</div></div>';
+        return;
+      }
+
+      document.getElementById('detailTitle').textContent = `可疑报告明细（共 ${omissions.length} 条记录）`;
+
+      const totalPages = Math.ceil(omissions.length / 50);
+      const PAGE_SIZE = 50;
+      let currentPage = 1;
+
+      function escapeHtml(text) {
+        const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+        return text.replace(/[&<>"']/g, m => map[m]);
+      }
+
+      function renderPage(page) {
+        const start = (page - 1) * PAGE_SIZE;
+        const end = start + PAGE_SIZE;
+        const pageOmissions = omissions.slice(start, end);
+
+        let html = `
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>报告ID</th>
+                  <th>检查部位</th>
+                  <th>缺失关键词</th>
+                  <th>上下文</th>
+                  <th>患者ID</th>
+                  <th>报告日期</th>
+                </tr>
+              </thead>
+              <tbody>
+        `;
+
+        pageOmissions.forEach(o => {
+          html += `
+            <tr>
+              <td>${escapeHtml(o.reportId)}</td>
+              <td>${escapeHtml(o.examPart)}</td>
+              <td><span class="badge badge-danger">${escapeHtml(o.missingKeyword)}</span></td>
+              <td title="${escapeHtml(o.context || '')}">${escapeHtml(o.context || '-')}</td>
+              <td>${escapeHtml(o.patientId || '-')}</td>
+              <td>${escapeHtml(o.reportDate || '-')}</td>
+            </tr>
+          `;
+        });
+
+        html += `
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <div class="pagination-info" id="pageInfo">第 ${page} 页，共 ${totalPages} 页</div>
+            <div class="pagination-buttons">
+              <button class="pagination-btn" onclick="goToPage(${page - 1})" ${page <= 1 ? 'disabled' : ''}>上一页</button>
+              <button class="pagination-btn" onclick="goToPage(${page + 1})" ${page >= totalPages ? 'disabled' : ''}>下一页</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('detailContent').innerHTML = html;
+      }
+
+      window.goToPage = function(page) {
+        if (page < 1 || page > totalPages) return;
+        currentPage = page;
+        renderPage(page);
+      };
+
+      renderPage(1);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,772 @@
+/* 影像报告关键描述遗漏检测系统 - HTML 报告样式 */
+
+/* ========== 基础重置 ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #f5f7fa;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ========== 容器布局 ========== */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ========== 头部样式 ========== */
+.header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+}
+
+.header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.header .subtitle {
+  opacity: 0.9;
+  font-size: 14px;
+}
+
+/* ========== 摘要卡片网格 ========== */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.summary-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.summary-card .label {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.summary-card .value {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.summary-card .value.danger { color: #e74c3c; }
+.summary-card .value.warning { color: #f39c12; }
+.summary-card .value.success { color: #27ae60; }
+.summary-card .value.primary { color: #667eea; }
+.summary-card .unit {
+  font-size: 14px;
+  font-weight: normal;
+  color: #999;
+}
+
+/* ========== 图表网格 ========== */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.chart-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.chart-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #333;
+  border-left: 4px solid #667eea;
+  padding-left: 12px;
+}
+
+.chart-container {
+  height: 300px;
+  width: 100%;
+  min-height: 250px;
+}
+
+/* ========== 详情区域 ========== */
+.detail-section {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 24px;
+}
+
+.detail-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #333;
+  border-left: 4px solid #e74c3c;
+  padding-left: 12px;
+}
+
+/* ========== 表格样式 ========== */
+.table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 -20px;
+  padding: 0 20px;
+}
+
+table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th {
+  background: #f8f9fa;
+  padding: 12px 8px;
+  text-align: left;
+  font-weight: 600;
+  color: #555;
+  border-bottom: 2px solid #e9ecef;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+th:hover { background: #e9ecef; }
+
+th .sort-icon {
+  margin-left: 4px;
+  opacity: 0.5;
+}
+
+th.sorted .sort-icon { opacity: 1; }
+
+td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #f0f0f0;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+td:first-child {
+  max-width: 120px;
+}
+
+td:nth-child(2) {
+  max-width: 100px;
+}
+
+td:nth-child(3) {
+  max-width: 120px;
+}
+
+td:nth-child(4) {
+  max-width: 350px;
+}
+
+td:nth-child(5) {
+  max-width: 100px;
+}
+
+td:nth-child(6) {
+  max-width: 120px;
+}
+
+tr:hover td { background: #f8f9fa; }
+
+/* ========== 徽章样式 ========== */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.badge-danger { background: #fde8e8; color: #e74c3c; }
+.badge-warning { background: #fef3e2; color: #f39c12; }
+.badge-info { background: #e8f4fd; color: #3498db; }
+
+/* ========== 分页样式 ========== */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e9ecef;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pagination-info {
+  color: #666;
+  font-size: 13px;
+}
+
+.pagination-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.pagination-btn {
+  padding: 6px 12px;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ========== 页脚 ========== */
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: #999;
+  font-size: 12px;
+}
+
+/* ========== 下载链接 ========== */
+.download-links {
+  margin-bottom: 12px;
+}
+
+.download-link {
+  display: inline-block;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  text-decoration: none;
+  border-radius: 20px;
+  font-size: 13px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.download-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* ========== 空状态 ========== */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999;
+}
+
+.empty-state .icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+/* ========== 采样提示 ========== */
+.sample-notice {
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  color: #856404;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+/* ========== 响应式设计：平板 (768px - 1024px) ========== */
+@media (max-width: 1024px) {
+  .charts-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .chart-container {
+    height: 280px;
+  }
+
+  .summary-card .value {
+    font-size: 28px;
+  }
+}
+
+/* ========== 响应式设计：小型平板 / 大手机 (768px) ========== */
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+
+  .header {
+    padding: 24px 20px;
+  }
+
+  .header h1 {
+    font-size: 24px;
+  }
+
+  .charts-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .chart-card {
+    padding: 16px;
+  }
+
+  .chart-container {
+    height: 260px;
+    min-height: 220px;
+  }
+
+  .summary-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .summary-card {
+    padding: 16px;
+  }
+
+  .summary-card .value {
+    font-size: 24px;
+  }
+
+  .summary-card .label {
+    font-size: 12px;
+  }
+
+  .detail-section {
+    padding: 16px;
+  }
+
+  .detail-title {
+    font-size: 15px;
+  }
+
+  table {
+    font-size: 13px;
+  }
+
+  th, td {
+    padding: 8px 6px;
+  }
+
+  .pagination {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pagination-buttons {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* ========== 响应式设计：手机 (600px) ========== */
+@media (max-width: 600px) {
+  .container {
+    padding: 12px;
+  }
+
+  .header {
+    padding: 20px 16px;
+    border-radius: 8px;
+  }
+
+  .header h1 {
+    font-size: 20px;
+  }
+
+  .header .subtitle {
+    font-size: 12px;
+  }
+
+  .summary-cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .summary-card {
+    padding: 14px 12px;
+    border-radius: 8px;
+  }
+
+  .summary-card .value {
+    font-size: 22px;
+  }
+
+  .summary-card .label {
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+
+  .summary-card .unit {
+    font-size: 12px;
+  }
+
+  .charts-grid {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .chart-card {
+    padding: 14px 12px;
+    border-radius: 8px;
+  }
+
+  .chart-title {
+    font-size: 14px;
+    margin-bottom: 12px;
+    padding-left: 10px;
+  }
+
+  .chart-container {
+    height: 220px;
+    min-height: 180px;
+  }
+
+  .detail-section {
+    padding: 14px 12px;
+    border-radius: 8px;
+  }
+
+  .detail-title {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .table-wrapper {
+    margin: 0 -12px;
+    padding: 0 12px;
+  }
+
+  table {
+    font-size: 12px;
+    min-width: 500px;
+  }
+
+  th, td {
+    padding: 8px 5px;
+  }
+
+  td {
+    max-width: 150px;
+  }
+
+  td:first-child {
+    max-width: 80px;
+  }
+
+  td:nth-child(2) {
+    max-width: 70px;
+  }
+
+  td:nth-child(3) {
+    max-width: 80px;
+  }
+
+  td:nth-child(4) {
+    max-width: 200px;
+  }
+
+  .badge {
+    font-size: 11px;
+    padding: 2px 6px;
+  }
+
+  .pagination {
+    padding-top: 12px;
+    margin-top: 12px;
+  }
+
+  .pagination-info {
+    font-size: 12px;
+  }
+
+  .pagination-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+
+  .footer {
+    padding: 16px;
+    font-size: 11px;
+  }
+
+  .empty-state {
+    padding: 40px 16px;
+  }
+
+  .empty-state .icon {
+    font-size: 36px;
+  }
+}
+
+/* ========== 响应式设计：小手机 (400px) ========== */
+@media (max-width: 400px) {
+  .header h1 {
+    font-size: 18px;
+  }
+
+  .summary-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-container {
+    height: 200px;
+    min-height: 160px;
+  }
+
+  .summary-card .value {
+    font-size: 26px;
+  }
+}
+
+/* ========== 打印友好样式 ========== */
+@media print {
+  body {
+    background: white;
+    font-size: 12px;
+  }
+
+  .container {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .header {
+    background: #667eea !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color: white;
+    padding: 20px;
+    border-radius: 0;
+    margin-bottom: 16px;
+    box-shadow: none;
+  }
+
+  .header h1 {
+    font-size: 20px;
+    color: white;
+  }
+
+  .header .subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 11px;
+  }
+
+  .summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .summary-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 12px;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .summary-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .summary-card .value {
+    font-size: 20px;
+    color: #333;
+  }
+
+  .summary-card .label {
+    font-size: 10px;
+    color: #666;
+  }
+
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .chart-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 12px;
+    box-shadow: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .chart-title {
+    font-size: 12px;
+    color: #333;
+    border-left: 3px solid #667eea;
+  }
+
+  .chart-container {
+    height: 200px;
+    break-inside: avoid;
+  }
+
+  .detail-section {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 12px;
+    box-shadow: none;
+    margin-bottom: 16px;
+    break-inside: avoid;
+  }
+
+  .detail-title {
+    font-size: 13px;
+    color: #333;
+    border-left: 3px solid #e74c3c;
+    margin-bottom: 12px;
+  }
+
+  .table-wrapper {
+    overflow-x: visible;
+    margin: 0;
+    padding: 0;
+  }
+
+  table {
+    font-size: 10px;
+    min-width: auto;
+  }
+
+  th {
+    background: #f5f5f5 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    padding: 6px 4px;
+    font-size: 10px;
+    position: static;
+  }
+
+  td {
+    padding: 5px 4px;
+    font-size: 10px;
+    max-width: none;
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .badge {
+    border: 1px solid currentColor;
+    font-size: 9px;
+    padding: 1px 4px;
+  }
+
+  .pagination {
+    display: none;
+  }
+
+  .footer {
+    color: #666;
+    font-size: 10px;
+    padding: 12px 0;
+    border-top: 1px solid #ddd;
+  }
+
+  .empty-state {
+    padding: 30px 16px;
+  }
+
+  /* 隐藏不需要打印的元素 */
+  .no-print {
+    display: none !important;
+  }
+
+  /* 确保图表在打印时可见 */
+  .chart-container canvas {
+    max-width: 100%;
+    height: auto !important;
+  }
+
+  /* 分页控制 */
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+}
+
+/* ========== 高对比度模式支持 ========== */
+@media (prefers-contrast: high) {
+  .summary-card,
+  .chart-card,
+  .detail-section {
+    border: 2px solid #333;
+  }
+
+  th {
+    border-bottom-width: 2px;
+    border-color: #333;
+  }
+
+  .chart-title {
+    border-left-width: 6px;
+  }
+}
+
+/* ========== 减少动画 ========== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* =========:: 深色模式支持 (可选) ========== */
+@media (dark-mode: dark) {
+  /* 深色模式支持 - 未来可扩展 */
+}

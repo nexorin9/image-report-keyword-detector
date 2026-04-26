@@ -1,0 +1,5 @@
+reportId,examType,examPart,reportText
+R001,CT,胸部CT,双肺野清晰。
+R002,CT,胸部CT,"右肺上叶见一磨玻璃结节"
+R003,,腹部B超,肝脏大小正常。
+,R004,B超,腹部B超,肝脏体积增大。

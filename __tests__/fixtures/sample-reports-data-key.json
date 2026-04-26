@@ -1,0 +1,22 @@
+{
+  "data": [
+    {
+      "reportId": "R001",
+      "patientId": "P001",
+      "examType": "CT",
+      "examPart": "胸部CT",
+      "reportText": "双肺野清晰，未见明显异常密度影。纵隔结构清晰，无明显肿大淋巴结。胸腔未见积液。",
+      "reportDate": "2024-01-15",
+      "reporter": "张医生"
+    },
+    {
+      "reportId": "R002",
+      "patientId": "P002",
+      "examType": "CT",
+      "examPart": "胸部CT",
+      "reportText": "右肺上叶见一磨玻璃结节，直径约8mm。纵隔未见明显肿大淋巴结。",
+      "reportDate": "2024-01-16",
+      "reporter": "李医生"
+    }
+  ]
+}

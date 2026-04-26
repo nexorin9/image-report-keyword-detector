@@ -1,0 +1,56 @@
+[
+  {
+    "reportId": "R001",
+    "patientId": "P001",
+    "examType": "CT",
+    "examPart": "胸部CT",
+    "reportText": "双肺野清晰，未见明显异常密度影。纵隔结构清晰，无明显肿大淋巴结。胸腔未见积液。",
+    "reportDate": "2024-01-15",
+    "reporter": "张医生"
+  },
+  {
+    "reportId": "R002",
+    "patientId": "P002",
+    "examType": "CT",
+    "examPart": "胸部CT",
+    "reportText": "右肺上叶见一磨玻璃结节，直径约8mm。纵隔未见明显肿大淋巴结。",
+    "reportDate": "2024-01-16",
+    "reporter": "李医生"
+  },
+  {
+    "reportId": "R003",
+    "patientId": "P003",
+    "examType": "B超",
+    "examPart": "腹部B超",
+    "reportText": "肝脏大小正常，实质回声均匀，肝内管道显示清晰。胆囊形态正常，壁光滑，腔内未见结石。胰腺大小正常，实质回声均匀。脾脏大小正常。",
+    "reportDate": "2024-01-17",
+    "reporter": "王医生"
+  },
+  {
+    "reportId": "R004",
+    "patientId": "P004",
+    "examType": "B超",
+    "examPart": "腹部B超",
+    "reportText": "肝脏体积增大，实质回声增强。胆囊壁增厚毛糙。",
+    "reportDate": "2024-01-18",
+    "reporter": "赵医生"
+  },
+  {
+    "reportId": "R005",
+    "patientId": "P005",
+    "examType": "MRI",
+    "examPart": "头颅MRI",
+    "reportText": "脑实质内未见明显异常信号影。脑室系统形态正常，无扩张。中线结构居中。弥散加权未见受限区域。",
+    "reportDate": "2024-01-19",
+    "reporter": "孙医生"
+  },
+  {
+    "reportId": "R006",
+    "patientId": "P006",
+    "examType": "X光",
+    "examPart": "颈椎X光",
+    "reportText": "颈椎生理曲度存在。椎体边缘可见骨质增生，以C4-C5、C5-C6为著。椎间隙未见明显狭窄。",
+    "reportDate": "2024-01-20",
+    "reporter": "周医生"
+  }
+]

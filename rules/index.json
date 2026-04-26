@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "description": "影像报告关键描述遗漏检测系统 - 内置规则库索引",
+  "rules": [
+    {
+      "file": "chest-ct.json",
+      "examPart": "胸部CT",
+      "description": "胸部CT必填描述词规则"
+    },
+    {
+      "file": "abdomen-us.json",
+      "examPart": "腹部B超",
+      "description": "腹部B超必填描述词规则"
+    },
+    {
+      "file": "brain-mri.json",
+      "examPart": "头颅MRI",
+      "description": "头颅MRI必填描述词规则"
+    },
+    {
+      "file": "spine-xray.json",
+      "examPart": "颈椎X光/腰椎X光",
+      "description": "颈椎/腰椎X光必填描述词规则"
+    }
+  ],
+  "note": "如需加载所有规则，可使用 rules-manager 的 loadRulesFromFile 依次加载每个文件，或使用内置规则 getBuiltInRules()"
+}

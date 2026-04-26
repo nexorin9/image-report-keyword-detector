@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>影像报告关键描述遗漏检测报告</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>影像报告关键描述遗漏检测报告</h1>
+      <div class="subtitle">
+        检测时间: 2026/4/19 03:59:28
+        &nbsp;|&nbsp;
+        检测耗时: 0.00秒
+      </div>
+    </div>
+
+    <div class="summary-cards">
+      
+      <div class="summary-card">
+        <div class="label">总报告数</div>
+        <div class="value primary">50<span class="unit"> 份</span></div>
+      </div>
+      <div class="summary-card">
+        <div class="label">缺失记录数</div>
+        <div class="value danger">39<span class="unit"> 条</span></div>
+      </div>
+      <div class="summary-card">
+        <div class="label">总体缺失率</div>
+        <div class="value danger">78<span class="unit">%</span></div>
+      </div>
+      <div class="summary-card">
+        <div class="label">覆盖检查部位</div>
+        <div class="value primary">5<span class="unit"> 个</span></div>
+      </div>
+      <div class="summary-card">
+        <div class="label">平均缺失率</div>
+        <div class="value danger">54.0<span class="unit">%</span></div>
+      </div>
+      <div class="summary-card">
+        <div class="label">检测耗时</div>
+        <div class="value primary">0.00<span class="unit"> 秒</span></div>
+      </div>
+    
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-title">总体缺失率分布</div>
+        <div class="chart-container" id="omissionRateChart"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">各检查部位缺失率对比</div>
+        <div class="chart-container" id="byExamPartChart"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">高频缺失关键词 TOP 10</div>
+        <div class="chart-container" id="topKeywordsChart"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">各部位报告数量分布</div>
+        <div class="chart-container" id="examPartCountChart"></div>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-title">可疑报告明细 (共 39 条记录)</div>
+      
+      
+      <div class="table-wrapper">
+        <table id="detailTable">
+          <thead>
+            <tr>
+              <th data-sort="reportId">报告ID <span class="sort-icon">↕</span></th>
+              <th data-sort="examPart">检查部位 <span class="sort-icon">↕</span></th>
+              <th data-sort="missingKeyword">缺失关键词 <span class="sort-icon">↕</span></th>
+              <th>上下文</th>
+              <th data-sort="patientId">患者ID <span class="sort-icon">↕</span></th>
+              <th data-sort="reportDate">报告日期 <span class="sort-icon">↕</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            
+      <tr>
+        <td data-reportId="RPT2024001">RPT2024001</td>
+        <td data-examPart="胸部CT">胸部CT</td>
+        <td data-missingKeyword="胸腔">
+          <span class="badge badge-danger">胸腔</span>
+        </td>
+        <td data-context="双肺野清晰" title="双肺野清晰">双肺野清晰</td>
+        <td data-patientId="PT10186">PT10186</td>
+        <td data-reportDate="2024-03-04">2024-03-04</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024001">RPT2024001</td>
+        <td data-examPart="胸部CT">胸部CT</td>
+        <td data-missingKeyword="肺叶纹理">
+          <span class="badge badge-danger">肺叶纹理</span>
+        </td>
+        <td data-context="双肺野清晰" title="双肺野清晰">双肺野清晰</td>
+        <td data-patientId="PT10186">PT10186</td>
+        <td data-reportDate="2024-03-04">2024-03-04</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024001">RPT2024001</td>
+        <td data-examPart="胸部CT">胸部CT</td>
+        <td data-missingKeyword="密度">
+          <span class="badge badge-danger">密度</span>
+        </td>
+        <td data-context="双肺野清晰" title="双肺野清晰">双肺野清晰</td>
+        <td data-patientId="PT10186">PT10186</td>
+        <td data-reportDate="2024-03-04">2024-03-04</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024003">RPT2024003</td>
+        <td data-examPart="头颅MRI">头颅MRI</td>
+        <td data-missingKeyword="中线结构">
+          <span class="badge badge-danger">中线结构</span>
+        </td>
+        <td data-context="脑实质信号正常，脑室系统形态正常" title="脑实质信号正常，脑室系统形态正常">脑实质信号正常，脑室系统形态正常</td>
+        <td data-patientId="PT13024">PT13024</td>
+        <td data-reportDate="2024-02-01">2024-02-01</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024003">RPT2024003</td>
+        <td data-examPart="头颅MRI">头颅MRI</td>
+        <td data-missingKeyword="弥散受限">
+          <span class="badge badge-danger">弥散受限</span>
+        </td>
+        <td data-context="脑实质信号正常，脑室系统形态正常" title="脑实质信号正常，脑室系统形态正常">脑实质信号正常，脑室系统形态正常</td>
+        <td data-patientId="PT13024">PT13024</td>
+        <td data-reportDate="2024-02-01">2024-02-01</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024006">RPT2024006</td>
+        <td data-examPart="胸部CT">胸部CT</td>
+        <td data-missingKeyword="密度">
+          <span class="badge badge-danger">密度</span>
+        </td>
+        <td data-context="双肺野纹理清晰，双肺门结构正常" title="双肺野纹理清晰，双肺门结构正常">双肺野纹理清晰，双肺门结构正常</td>
+        <td data-patientId="PT11008">PT11008</td>
+        <td data-reportDate="2024-11-03">2024-11-03</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024008">RPT2024008</td>
+        <td data-examPart="头颅MRI">头颅MRI</td>
+        <td data-missingKeyword="弥散受限">
+          <span class="badge badge-danger">弥散受限</span>
+        </td>
+        <td data-context="脑实质内未见明显异常信号影" title="脑实质内未见明显异常信号影">脑实质内未见明显异常信号影</td>
+        <td data-patientId="PT11435">PT11435</td>
+        <td data-reportDate="2024-10-05">2024-10-05</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024011">RPT2024011</td>
+        <td data-examPart="胸部CT">胸部CT</td>
+        <td data-missingKeyword="结构">
+          <span class="badge badge-danger">结构</span>
+        </td>
+        <td data-context="双肺野透亮度正常，肺叶纹理增粗，双肺门影增大" title="双肺野透亮度正常，肺叶纹理增粗，双肺门影增大">双肺野透亮度正常，肺叶纹理增粗，双肺门影增大</td>
+        <td data-patientId="PT11529">PT11529</td>
+        <td data-reportDate="2024-03-13">2024-03-13</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024013">RPT2024013</td>
+        <td data-examPart="头颅MRI">头颅MRI</td>
+        <td data-missingKeyword="弥散受限">
+          <span class="badge badge-danger">弥散受限</span>
+        </td>
+        <td data-context="脑实质内未见明显异常信号影" title="脑实质内未见明显异常信号影">脑实质内未见明显异常信号影</td>
+        <td data-patientId="PT14787">PT14787</td>
+        <td data-reportDate="2024-09-27">2024-09-27</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024014">RPT2024014</td>
+        <td data-examPart="颈椎X光">颈椎X光</td>
+        <td data-missingKeyword="生理曲度">
+          <span class="badge badge-danger">生理曲度</span>
+        </td>
+        <td data-context="颈椎椎体形态正常，椎间隙变窄" title="颈椎椎体形态正常，椎间隙变窄">颈椎椎体形态正常，椎间隙变窄</td>
+        <td data-patientId="PT11760">PT11760</td>
+        <td data-reportDate="2024-06-21">2024-06-21</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024014">RPT2024014</td>
+        <td data-examPart="颈椎X光">颈椎X光</td>
+        <td data-missingKeyword="骨质增生">
+          <span class="badge badge-danger">骨质增生</span>
+        </td>
+        <td data-context="颈椎椎体形态正常，椎间隙变窄" title="颈椎椎体形态正常，椎间隙变窄">颈椎椎体形态正常，椎间隙变窄</td>
+        <td data-patientId="PT11760">PT11760</td>
+        <td data-reportDate="2024-06-21">2024-06-21</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024015">RPT2024015</td>
+        <td data-examPart="腰椎X光">腰椎X光</td>
+        <td data-missingKeyword="生理曲度">
+          <span class="badge badge-danger">生理曲度</span>
+        </td>
+        <td data-context="腰椎椎体形态正常，椎间隙变窄" title="腰椎椎体形态正常，椎间隙变窄">腰椎椎体形态正常，椎间隙变窄</td>
+        <td data-patientId="PT13814">PT13814</td>
+        <td data-reportDate="2024-04-08">2024-04-08</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024015">RPT2024015</td>
+        <td data-examPart="腰椎X光">腰椎X光</td>
+        <td data-missingKeyword="骨质增生">
+          <span class="badge badge-danger">骨质增生</span>
+        </td>
+        <td data-context="腰椎椎体形态正常，椎间隙变窄" title="腰椎椎体形态正常，椎间隙变窄">腰椎椎体形态正常，椎间隙变窄</td>
+        <td data-patientId="PT13814">PT13814</td>
+        <td data-reportDate="2024-04-08">2024-04-08</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024016">RPT2024016</td>
+        <td data-examPart="胸部CT">胸部CT</td>
+        <td data-missingKeyword="密度">
+          <span class="badge badge-danger">密度</span>
+        </td>
+        <td data-context="双肺野纹理清晰，双肺门结构正常" title="双肺野纹理清晰，双肺门结构正常">双肺野纹理清晰，双肺门结构正常</td>
+        <td data-patientId="PT12858">PT12858</td>
+        <td data-reportDate="2024-11-16">2024-11-16</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024017">RPT2024017</td>
+        <td data-examPart="腹部B超">腹部B超</td>
+        <td data-missingKeyword="肾脏">
+          <span class="badge badge-danger">肾脏</span>
+        </td>
+        <td data-context="肝脏大小正常" title="肝脏大小正常">肝脏大小正常</td>
+        <td data-patientId="PT13537">PT13537</td>
+        <td data-reportDate="2024-08-16">2024-08-16</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024017">RPT2024017</td>
+        <td data-examPart="腹部B超">腹部B超</td>
+        <td data-missingKeyword="实质回声">
+          <span class="badge badge-danger">实质回声</span>
+        </td>
+        <td data-context="肝脏大小正常" title="肝脏大小正常">肝脏大小正常</td>
+        <td data-patientId="PT13537">PT13537</td>
+        <td data-reportDate="2024-08-16">2024-08-16</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024018">RPT2024018</td>
+        <td data-examPart="头颅MRI">头颅MRI</td>
+        <td data-missingKeyword="中线结构">
+          <span class="badge badge-danger">中线结构</span>
+        </td>
+        <td data-context="脑实质信号正常，脑室系统形态正常" title="脑实质信号正常，脑室系统形态正常">脑实质信号正常，脑室系统形态正常</td>
+        <td data-patientId="PT12203">PT12203</td>
+        <td data-reportDate="2024-08-03">2024-08-03</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024018">RPT2024018</td>
+        <td data-examPart="头颅MRI">头颅MRI</td>
+        <td data-missingKeyword="弥散受限">
+          <span class="badge badge-danger">弥散受限</span>
+        </td>
+        <td data-context="脑实质信号正常，脑室系统形态正常" title="脑实质信号正常，脑室系统形态正常">脑实质信号正常，脑室系统形态正常</td>
+        <td data-patientId="PT12203">PT12203</td>
+        <td data-reportDate="2024-08-03">2024-08-03</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024019">RPT2024019</td>
+        <td data-examPart="颈椎X光">颈椎X光</td>
+        <td data-missingKeyword="生理曲度">
+          <span class="badge badge-danger">生理曲度</span>
+        </td>
+        <td data-context="颈椎椎体形态正常，椎间隙变窄" title="颈椎椎体形态正常，椎间隙变窄">颈椎椎体形态正常，椎间隙变窄</td>
+        <td data-patientId="PT10223">PT10223</td>
+        <td data-reportDate="2024-04-06">2024-04-06</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024019">RPT2024019</td>
+        <td data-examPart="颈椎X光">颈椎X光</td>
+        <td data-missingKeyword="骨质增生">
+          <span class="badge badge-danger">骨质增生</span>
+        </td>
+        <td data-context="颈椎椎体形态正常，椎间隙变窄" title="颈椎椎体形态正常，椎间隙变窄">颈椎椎体形态正常，椎间隙变窄</td>
+        <td data-patientId="PT10223">PT10223</td>
+        <td data-reportDate="2024-04-06">2024-04-06</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024020">RPT2024020</td>
+        <td data-examPart="腰椎X光">腰椎X光</td>
+        <td data-missingKeyword="生理曲度">
+          <span class="badge badge-danger">生理曲度</span>
+        </td>
+        <td data-context="腰椎椎体形态正常，椎间隙变窄" title="腰椎椎体形态正常，椎间隙变窄">腰椎椎体形态正常，椎间隙变窄</td>
+        <td data-patientId="PT10002">PT10002</td>
+        <td data-reportDate="2024-07-23">2024-07-23</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024020">RPT2024020</td>
+        <td data-examPart="腰椎X光">腰椎X光</td>
+        <td data-missingKeyword="骨质增生">
+          <span class="badge badge-danger">骨质增生</span>
+        </td>
+        <td data-context="腰椎椎体形态正常，椎间隙变窄" title="腰椎椎体形态正常，椎间隙变窄">腰椎椎体形态正常，椎间隙变窄</td>
+        <td data-patientId="PT10002">PT10002</td>
+        <td data-reportDate="2024-07-23">2024-07-23</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024021">RPT2024021</td>
+        <td data-examPart="胸部CT">胸部CT</td>
+        <td data-missingKeyword="密度">
+          <span class="badge badge-danger">密度</span>
+        </td>
+        <td data-context="双肺野纹理清晰，双肺门结构正常" title="双肺野纹理清晰，双肺门结构正常">双肺野纹理清晰，双肺门结构正常</td>
+        <td data-patientId="PT12471">PT12471</td>
+        <td data-reportDate="2024-09-15">2024-09-15</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024023">RPT2024023</td>
+        <td data-examPart="头颅MRI">头颅MRI</td>
+        <td data-missingKeyword="中线结构">
+          <span class="badge badge-danger">中线结构</span>
+        </td>
+        <td data-context="脑实质信号正常，脑室系统形态正常" title="脑实质信号正常，脑室系统形态正常">脑实质信号正常，脑室系统形态正常</td>
+        <td data-patientId="PT11854">PT11854</td>
+        <td data-reportDate="2024-10-04">2024-10-04</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024023">RPT2024023</td>
+        <td data-examPart="头颅MRI">头颅MRI</td>
+        <td data-missingKeyword="弥散受限">
+          <span class="badge badge-danger">弥散受限</span>
+        </td>
+        <td data-context="脑实质信号正常，脑室系统形态正常" title="脑实质信号正常，脑室系统形态正常">脑实质信号正常，脑室系统形态正常</td>
+        <td data-patientId="PT11854">PT11854</td>
+        <td data-reportDate="2024-10-04">2024-10-04</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024026">RPT2024026</td>
+        <td data-examPart="胸部CT">胸部CT</td>
+        <td data-missingKeyword="结构">
+          <span class="badge badge-danger">结构</span>
+        </td>
+        <td data-context="双肺野透亮度正常，肺叶纹理增粗，双肺门影增大" title="双肺野透亮度正常，肺叶纹理增粗，双肺门影增大">双肺野透亮度正常，肺叶纹理增粗，双肺门影增大</td>
+        <td data-patientId="PT14492">PT14492</td>
+        <td data-reportDate="2024-11-24">2024-11-24</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024028">RPT2024028</td>
+        <td data-examPart="头颅MRI">头颅MRI</td>
+        <td data-missingKeyword="弥散受限">
+          <span class="badge badge-danger">弥散受限</span>
+        </td>
+        <td data-context="双侧基底节区可见点状长T1长T2信号，边界模糊" title="双侧基底节区可见点状长T1长T2信号，边界模糊">双侧基底节区可见点状长T1长T2信号，边界模糊</td>
+        <td data-patientId="PT10459">PT10459</td>
+        <td data-reportDate="2024-02-22">2024-02-22</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024031">RPT2024031</td>
+        <td data-examPart="胸部CT">胸部CT</td>
+        <td data-missingKeyword="结构">
+          <span class="badge badge-danger">结构</span>
+        </td>
+        <td data-context="双肺野透亮度正常，肺叶纹理增粗，双肺门影增大" title="双肺野透亮度正常，肺叶纹理增粗，双肺门影增大">双肺野透亮度正常，肺叶纹理增粗，双肺门影增大</td>
+        <td data-patientId="PT11317">PT11317</td>
+        <td data-reportDate="2024-09-17">2024-09-17</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024033">RPT2024033</td>
+        <td data-examPart="头颅MRI">头颅MRI</td>
+        <td data-missingKeyword="弥散受限">
+          <span class="badge badge-danger">弥散受限</span>
+        </td>
+        <td data-context="脑实质内未见明显异常信号影" title="脑实质内未见明显异常信号影">脑实质内未见明显异常信号影</td>
+        <td data-patientId="PT11824">PT11824</td>
+        <td data-reportDate="2024-02-23">2024-02-23</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024035">RPT2024035</td>
+        <td data-examPart="腰椎X光">腰椎X光</td>
+        <td data-missingKeyword="生理曲度">
+          <span class="badge badge-danger">生理曲度</span>
+        </td>
+        <td data-context="腰椎椎体边缘可见唇样骨质增生" title="腰椎椎体边缘可见唇样骨质增生">腰椎椎体边缘可见唇样骨质增生</td>
+        <td data-patientId="PT10120">PT10120</td>
+        <td data-reportDate="2024-08-09">2024-08-09</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024036">RPT2024036</td>
+        <td data-examPart="胸部CT">胸部CT</td>
+        <td data-missingKeyword="密度">
+          <span class="badge badge-danger">密度</span>
+        </td>
+        <td data-context="双肺野纹理清晰，双肺门结构正常" title="双肺野纹理清晰，双肺门结构正常">双肺野纹理清晰，双肺门结构正常</td>
+        <td data-patientId="PT10706">PT10706</td>
+        <td data-reportDate="2024-09-15">2024-09-15</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024038">RPT2024038</td>
+        <td data-examPart="头颅MRI">头颅MRI</td>
+        <td data-missingKeyword="弥散受限">
+          <span class="badge badge-danger">弥散受限</span>
+        </td>
+        <td data-context="脑实质内未见明显异常信号影" title="脑实质内未见明显异常信号影">脑实质内未见明显异常信号影</td>
+        <td data-patientId="PT13081">PT13081</td>
+        <td data-reportDate="2024-05-18">2024-05-18</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024041">RPT2024041</td>
+        <td data-examPart="胸部CT">胸部CT</td>
+        <td data-missingKeyword="胸腔">
+          <span class="badge badge-danger">胸腔</span>
+        </td>
+        <td data-context="双肺野纹理清晰，双肺门结构正常" title="双肺野纹理清晰，双肺门结构正常">双肺野纹理清晰，双肺门结构正常</td>
+        <td data-patientId="PT11618">PT11618</td>
+        <td data-reportDate="2024-01-25">2024-01-25</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024041">RPT2024041</td>
+        <td data-examPart="胸部CT">胸部CT</td>
+        <td data-missingKeyword="密度">
+          <span class="badge badge-danger">密度</span>
+        </td>
+        <td data-context="双肺野纹理清晰，双肺门结构正常" title="双肺野纹理清晰，双肺门结构正常">双肺野纹理清晰，双肺门结构正常</td>
+        <td data-patientId="PT11618">PT11618</td>
+        <td data-reportDate="2024-01-25">2024-01-25</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024043">RPT2024043</td>
+        <td data-examPart="头颅MRI">头颅MRI</td>
+        <td data-missingKeyword="弥散受限">
+          <span class="badge badge-danger">弥散受限</span>
+        </td>
+        <td data-context="脑实质内未见明显异常信号影" title="脑实质内未见明显异常信号影">脑实质内未见明显异常信号影</td>
+        <td data-patientId="PT14257">PT14257</td>
+        <td data-reportDate="2024-10-22">2024-10-22</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024046">RPT2024046</td>
+        <td data-examPart="胸部CT">胸部CT</td>
+        <td data-missingKeyword="结构">
+          <span class="badge badge-danger">结构</span>
+        </td>
+        <td data-context="双肺野透亮度正常，肺叶纹理增粗，双肺门影增大" title="双肺野透亮度正常，肺叶纹理增粗，双肺门影增大">双肺野透亮度正常，肺叶纹理增粗，双肺门影增大</td>
+        <td data-patientId="PT10065">PT10065</td>
+        <td data-reportDate="2024-01-26">2024-01-26</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024047">RPT2024047</td>
+        <td data-examPart="腹部B超">腹部B超</td>
+        <td data-missingKeyword="肾脏">
+          <span class="badge badge-danger">肾脏</span>
+        </td>
+        <td data-context="肝脏大小正常" title="肝脏大小正常">肝脏大小正常</td>
+        <td data-patientId="PT11318">PT11318</td>
+        <td data-reportDate="2024-04-15">2024-04-15</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024047">RPT2024047</td>
+        <td data-examPart="腹部B超">腹部B超</td>
+        <td data-missingKeyword="实质回声">
+          <span class="badge badge-danger">实质回声</span>
+        </td>
+        <td data-context="肝脏大小正常" title="肝脏大小正常">肝脏大小正常</td>
+        <td data-patientId="PT11318">PT11318</td>
+        <td data-reportDate="2024-04-15">2024-04-15</td>
+      </tr>
+    
+      <tr>
+        <td data-reportId="RPT2024048">RPT2024048</td>
+        <td data-examPart="头颅MRI">头颅MRI</td>
+        <td data-missingKeyword="弥散受限">
+          <span class="badge badge-danger">弥散受限</span>
+        </td>
+        <td data-context="脑实质内未见明显异常信号影" title="脑实质内未见明显异常信号影">脑实质内未见明显异常信号影</td>
+        <td data-patientId="PT12350">PT12350</td>
+        <td data-reportDate="2024-09-22">2024-09-22</td>
+      </tr>
+    
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <div class="pagination-info" id="pageInfo">第 1 页，共 1 页</div>
+        <div class="pagination-buttons">
+          <button class="pagination-btn" id="prevBtn" onclick="goToPage(1)" disabled>上一页</button>
+          <button class="pagination-btn" id="nextBtn" onclick="goToPage(2)" disabled>下一页</button>
+        </div>
+      </div>
+      <script>goToPage(1);</script>
+    
+    </div>
+
+    <div class="footer">
+      <div class="download-links"><a href="detection-result.json" class="download-link">📥 下载 JSON 结果</a></div>
+      影像报告关键描述遗漏检测系统 | Image Report Keyword Detector
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // 缺失率饼图
+      const omissionRateChart = echarts.init(document.getElementById('omissionRateChart'));
+      omissionRateChart.setOption({"tooltip":{"trigger":"item","formatter":"{b}: {c} ({d}%)"},"legend":{"bottom":10,"left":"center"},"series":[{"type":"pie","radius":["40%","70%"],"avoidLabelOverlap":false,"itemStyle":{"borderRadius":8,"borderColor":"#fff","borderWidth":2},"label":{"show":true,"formatter":"{b}\n{c}份"},"data":[{"value":23,"name":"完整报告","itemStyle":{"color":"#27ae60"}},{"value":27,"name":"缺失报告","itemStyle":{"color":"#e74c3c"}}]}]});
+
+      // 各部位缺失率对比
+      const byExamPartChart = echarts.init(document.getElementById('byExamPartChart'));
+      byExamPartChart.setOption({"tooltip":{"trigger":"axis","axisPointer":{"type":"shadow"}},"grid":{"left":"3%","right":"10%","bottom":"3%","top":"3%","containLabel":true},"xAxis":{"type":"value","max":100,"axisLabel":{"formatter":"{value}%"}},"yAxis":{"type":"category","data":["胸部CT","头颅MRI","腰椎X光","腹部B超","颈椎X光"],"axisLabel":{"fontSize":12}},"series":[{"type":"bar","data":[{"value":100,"itemStyle":{"color":"#e74c3c"}},{"value":100,"itemStyle":{"color":"#e74c3c"}},{"value":30,"itemStyle":{"color":"#e74c3c"}},{"value":20,"itemStyle":{"color":"#e74c3c"}},{"value":20,"itemStyle":{"color":"#e74c3c"}}],"barWidth":"60%","label":{"show":true,"position":"right","formatter":"{c}%"}}]});
+
+      // 高频缺失关键词
+      const topKeywordsChart = echarts.init(document.getElementById('topKeywordsChart'));
+      topKeywordsChart.setOption({"tooltip":{"trigger":"axis","axisPointer":{"type":"shadow"}},"grid":{"left":"3%","right":"10%","bottom":"3%","top":"3%","containLabel":true},"title":{},"xAxis":{"type":"value"},"yAxis":{"type":"category","data":["弥散受限","密度","生理曲度","结构","骨质增生","中线结构","胸腔","肾脏","实质回声","肺叶纹理"],"axisLabel":{"fontSize":12}},"series":[{"type":"bar","data":[10,6,5,4,4,3,2,2,2,1],"itemStyle":{"color":{"type":"linear","x":0,"y":0,"x2":1,"y2":0,"colorStops":[{"offset":0,"color":"#667eea"},{"offset":1,"color":"#764ba2"}]}},"barWidth":"50%","label":{"show":true,"position":"right"}}]});
+
+      // 各部位报告数量
+      const examPartCountChart = echarts.init(document.getElementById('examPartCountChart'));
+      examPartCountChart.setOption({"tooltip":{"trigger":"item","formatter":"{b}: {c} ({d}%)"},"legend":{"bottom":10,"left":"center"},"series":[{"type":"pie","radius":["40%","70%"],"avoidLabelOverlap":false,"itemStyle":{"borderRadius":8,"borderColor":"#fff","borderWidth":2},"label":{"show":true,"formatter":"{b}\n{c}份"},"data":[{"value":10,"name":"胸部CT","itemStyle":{"color":"#667eea"}},{"value":10,"name":"腹部B超","itemStyle":{"color":"#27ae60"}},{"value":10,"name":"头颅MRI","itemStyle":{"color":"#e74c3c"}},{"value":10,"name":"颈椎X光","itemStyle":{"color":"#f39c12"}},{"value":10,"name":"腰椎X光","itemStyle":{"color":"#3498db"}}]}]});
+
+      // 响应式调整
+      window.addEventListener('resize', function() {
+        omissionRateChart.resize();
+        byExamPartChart.resize();
+        topKeywordsChart.resize();
+        examPartCountChart.resize();
+      });
+
+      // 表格排序
+      initTableSort();
+    });
+
+    // 表格排序功能
+    function initTableSort() {
+      const headers = document.querySelectorAll('th[data-sort]');
+      let currentSort = { column: null, direction: 'asc' };
+
+      headers.forEach(function(header) {
+        header.addEventListener('click', function() {
+          const column = this.dataset.sort;
+          const table = document.querySelector('table');
+          const tbody = table.querySelector('tbody');
+          const rows = Array.from(tbody.querySelectorAll('tr'));
+
+          if (currentSort.column === column) {
+            currentSort.direction = currentSort.direction === 'asc' ? 'desc' : 'asc';
+          } else {
+            currentSort.column = column;
+            currentSort.direction = 'asc';
+          }
+
+          headers.forEach(function(h) { h.classList.remove('sorted'); });
+          this.classList.add('sorted');
+          this.querySelector('.sort-icon').textContent = currentSort.direction === 'asc' ? '↑' : '↓';
+
+          rows.sort(function(a, b) {
+            const aEl = a.querySelector('[data-' + column + ']');
+            const bEl = b.querySelector('[data-' + column + ']');
+            let aVal = aEl ? aEl.dataset[column] : '';
+            let bVal = bEl ? bEl.dataset[column] : '';
+
+            if (column === 'reportDate' || column === 'patientId') {
+              if (!aVal) aVal = '0';
+              if (!bVal) bVal = '0';
+              return currentSort.direction === 'asc'
+                ? aVal.localeCompare(bVal, 'zh-CN')
+                : bVal.localeCompare(aVal, 'zh-CN');
+            }
+
+            return currentSort.direction === 'asc'
+              ? aVal.localeCompare(bVal, 'zh-CN')
+              : bVal.localeCompare(aVal, 'zh-CN');
+          });
+
+          rows.forEach(function(row) { tbody.appendChild(row); });
+        });
+      });
+    }
+
+    // 分页功能
+    var PAGE_SIZE = 50;
+    var currentPage = 1;
+    function goToPage(page) {
+      currentPage = page;
+      var rows = document.querySelectorAll('#detailTable tbody tr');
+      var totalPages = Math.ceil(rows.length / PAGE_SIZE);
+      var start = (page - 1) * PAGE_SIZE;
+      var end = start + PAGE_SIZE;
+
+      rows.forEach(function(row, i) {
+        row.style.display = (i >= start && i < end) ? '' : 'none';
+      });
+
+      document.getElementById('pageInfo').textContent =
+        (window.__I18N_PAGE_OF__ || '第 {page} 页，共 {total} 页')
+          .replace('{page}', page)
+          .replace('{total}', totalPages);
+      document.getElementById('prevBtn').disabled = page <= 1;
+      document.getElementById('nextBtn').disabled = page >= totalPages;
+    }
+    window.__I18N_PAGE_OF__ = '第 {page} 页，共 {total} 页';
+  </script>
+</body>
+</html>
